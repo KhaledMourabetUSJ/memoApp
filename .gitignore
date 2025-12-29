@@ -1,0 +1,28 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Angular
+dist/
+.angular/
+.cache/
+
+# Backend builds
+build/
+coverage/
+
+# Environment variables
+.env
+.env.*
+
+# Executables
+*.exe
