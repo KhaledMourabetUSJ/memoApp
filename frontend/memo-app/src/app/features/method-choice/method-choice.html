@@ -1,11 +1,14 @@
-<section class="method-choice">
-  <h1>Choose a memorization method</h1>
+<section class="category-choice">
+  <h1>Choose a memorization category</h1>
 
-  <div class="methods">
-    <button class="method" (click)="goTo('spatial')">Spatial</button>
-    <button class="method" (click)="goTo('retrieval')">Retrieval</button>
-    <button class="method" (click)="goTo('scheduling')">Scheduling</button>
-    <button class="method" (click)="goTo('association')">Association</button>
-    <button class="method" (click)="goTo('practice-structure')">Practice Structure</button>
+  <div class="categories">
+    @for (category of categories; track category.id) {
+      <button
+        class="category"
+        (click)="goTo(category.id)"
+      >
+        {{ category.title }}
+      </button>
+    }
   </div>
 </section>

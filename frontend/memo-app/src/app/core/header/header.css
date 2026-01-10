@@ -1,0 +1,7 @@
+.header{
+    background-color: #1577d8;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}

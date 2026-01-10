@@ -1,1 +1,10 @@
-<p>method-list works!</p>
+<section class="method-list">
+  <h1>Choose a memorization method</h1>
+
+  <div class="methods">
+    @for (method of methods; track method.id) {
+        <h3>{{ method.title }}</h3>
+        <p>{{ method.shortDescription }}</p>
+     }
+  </div>
+</section>
