@@ -1,14 +1,16 @@
 <section class="category-choice">
-  <h1>Choose a memorization category</h1>
+  <div class="header">
+    <h1>Choose a memorization category</h1>
+    <button class="btn-home" (click)="goHome()">← Back</button>
+  </div>
 
   <div class="categories">
     @for (category of categories; track category.id) {
-      <button
-        class="category"
-        (click)="goTo(category.id)"
-      >
-        {{ category.title }}
-      </button>
+      <div class="category-card" (click)="goTo(category.id)">
+        <h3>{{ category.title }}</h3>
+        <p>{{ category.description }}</p>
+        <span class="arrow">→</span>
+      </div>
     }
   </div>
 </section>

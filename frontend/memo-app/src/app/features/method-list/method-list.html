@@ -1,10 +1,25 @@
 <section class="method-list">
-  <h1>Choose a memorization method</h1>
+  <div class="header">
+    <h1>Choose a memorization method</h1>
+    <div class="header-buttons">
+      <button class="btn-back" (click)="goBack()">← Back to Categories</button>
+      <button class="btn-home" (click)="goHome()">Home</button>
+    </div>
+  </div>
 
   <div class="methods">
     @for (method of methods; track method.id) {
+      <div class="method-card" [class.method-card--locked]="!canOpenMethod(method.id)">
         <h3>{{ method.title }}</h3>
         <p>{{ method.shortDescription }}</p>
-     }
+        @if (canOpenMethod(method.id)) {
+          <button class="btn-select" (click)="selectMethod(method.id)">
+            Start Learning →
+          </button>
+        } @else {
+          <span class="method-locked">Preview only</span>
+        }
+      </div>
+    }
   </div>
 </section>

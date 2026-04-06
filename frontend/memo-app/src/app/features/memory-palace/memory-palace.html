@@ -1,0 +1,143 @@
+<section class="memory-palace">
+  <!-- Setup Stage -->
+  @if (stage() === 'setup') {
+    <div class="setup-container">
+      <h2>Create Your Memory Palace</h2>
+      <p class="instruction">
+        Choose a familiar location (your home, your route to work, etc.) as your mental space for memory storage.
+      </p>
+      
+      <div class="form-group">
+        <label for="location">Choose a location:</label>
+        <input
+          id="location"
+          [(ngModel)]="locationInput"
+          placeholder="e.g., My Family Home, City Park, Commute Route"
+          class="input-field"
+        />
+        <button (click)="setupPalace()" class="btn btn-primary">
+          Set Location
+        </button>
+      </div>
+    </div>
+  }
+
+  <!-- Practice/Add Items Stage -->
+  @if (stage() === 'practice') {
+    <div class="practice-container">
+      <div class="header">
+        <h2>{{ palace().location }}</h2>
+        <button class="btn-close" (click)="goHome()">×</button>
+      </div>
+      
+      <p class="instruction">
+        Add items you want to remember. Mentally place each item in different locations within your palace.
+      </p>
+
+      <div class="form-group">
+        <label for="item">Add an item to remember:</label>
+        <input
+          id="item"
+          [(ngModel)]="itemInput"
+          placeholder="e.g., Milk, Meeting at 3pm, Fibonacci sequence"
+          class="input-field"
+          (keyup.enter)="addItem()"
+        />
+        <button (click)="addItem()" class="btn btn-primary">
+          Add Item
+        </button>
+      </div>
+
+      @if (palace().items.length > 0) {
+        <div class="items-list">
+          <h3>Items in your palace:</h3>
+          <ol>
+            @for (item of palace().items; track $index) {
+              <li class="item">
+                <span>{{ item }}</span>
+                <button
+                  class="btn-remove"
+                  (click)="removeItem($index)"
+                >
+                  Remove
+                </button>
+              </li>
+            }
+          </ol>
+
+          <div class="action-buttons">
+            <button (click)="startRecall()" class="btn btn-success">
+              Start Recall Test
+            </button>
+            <button (click)="restart()" class="btn btn-secondary">
+              Reset
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  <!-- Recall Stage -->
+  @if (stage() === 'recall') {
+    <div class="recall-container">
+      <div class="header">
+        <h2>Recall Test</h2>
+        <button class="btn-close" (click)="goHome()">×</button>
+      </div>
+
+      <p class="instruction">
+        Close your eyes and mentally walk through your palace. Recall as many items as you can.
+      </p>
+
+      <div class="score">
+        <p>Score: <strong>{{ score() }}/{{ totalItems() }}</strong></p>
+      </div>
+
+      <div class="recall-input">
+        <input
+          [(ngModel)]="itemInput"
+          placeholder="Type an item you remember..."
+          class="input-field"
+          (keyup.enter)="recordRecall(itemInput()); itemInput.set('')"
+        />
+        <button
+          (click)="recordRecall(itemInput()); itemInput.set('')"
+          class="btn btn-primary"
+        >
+          Record Item
+        </button>
+      </div>
+
+      @if (recalledItems().length > 0) {
+        <div class="recalled-items">
+          <h3>You recalled:</h3>
+          <ul>
+            @for (item of recalledItems(); track $index) {
+              <li class="recall-item">
+                {{ item }}
+                @if (palace().items.includes(item)) {
+                  <span class="badge badge-correct">✓ Correct</span>
+                } @else {
+                  <span class="badge badge-incorrect">✗ Not in palace</span>
+                }
+              </li>
+            }
+          </ul>
+        </div>
+      }
+
+      <div class="action-buttons">
+        <button (click)="finishRecall()" class="btn btn-success">
+          Finish Recall
+        </button>
+        <button (click)="restart()" class="btn btn-secondary">
+          Try Again
+        </button>
+        <button (click)="goHome()" class="btn btn-outline">
+          Home
+        </button>
+      </div>
+    </div>
+  }
+</section>

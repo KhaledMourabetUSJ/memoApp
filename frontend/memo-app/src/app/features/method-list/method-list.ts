@@ -11,13 +11,34 @@ import { Method } from '../../data/methods.model';
 })
 export class MethodList {
   methods: Method[] = [];
-    constructor(private route: ActivatedRoute) {
+  category: string = '';
+
+  constructor(private route: ActivatedRoute, private router: Router) {
     const category = this.route.snapshot.paramMap.get('category');
 
     if (category) {
+      this.category = category;
       this.methods = METHODS.filter(
         method => method.category === category
       );
     }
-}
+  }
+
+  selectMethod(methodId: string) {
+    if (methodId === 'memory-palace') {
+      this.router.navigate(['/method', methodId]);
+    }
+  }
+
+  canOpenMethod(methodId: string) {
+    return methodId === 'memory-palace';
+  }
+
+  goBack() {
+    this.router.navigate(['/categories']);
+  }
+
+  goHome() {
+    this.router.navigate(['/']);
+  }
 }

@@ -14,7 +14,12 @@ export class MethodChoice {
   categories = CATEGORIES;
   
   constructor(private router: Router) {}
+
   goTo(category: string) {
     this.router.navigate(['/methods', category]);
+  }
+
+  goHome() {
+    this.router.navigate(['/']);
   }
 }
